@@ -33,14 +33,13 @@ def bulu(is_busy, device_id, bg_order_id, biz_order_id, price, device_name):
         unlock(bg_order_id, device_name)
 
 
-def timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id):
+def timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id, device_name):
     if time.time() - start_time > 15:
-        time.sleep(7)
         order_res = check_order(device_id, tar_json['sr_name'], tar_json['price'])
         if order_res:
             biz_order_id = order_res['biz_order_id']
             price = order_res['price']
-            bulu(is_busy, device_id, bg_order_id, biz_order_id, price)
+            bulu(is_busy, device_id, bg_order_id, biz_order_id, price, device_name)
             return True
         else:
             return False
@@ -107,14 +106,14 @@ def run():
                             devices_error_count[device_name] = 0
                             continue
                         else:
-                            if timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id):
+                            if timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id, device_name):
                                 continue
                             except_main(bg_order_id, error_list, device_id, device_name)
                             logging.info("[{}]下单失败".format(bg_order_id))
                             build_error_warn(devices_error_count, device_name, device_id)
                             continue
                     except Exception as f:
-                        if timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id):
+                        if timeout_main(start_time, device_id, tar_json, is_busy, bg_order_id, device_name):
                             continue
                         except_main(bg_order_id, error_list, device_id, device_name)
                         logging.error("异常：{}".format(str(traceback.format_exc())))
