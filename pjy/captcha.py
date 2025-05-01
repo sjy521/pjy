@@ -79,11 +79,11 @@ def use_thread_pool():
             while True:
                 if is_five_pm():
                     for p in range(100):
-                        # target = datetime.now().replace(hour=19, minute=0, second=9, microsecond=0)
-                        # now = datetime.now()
-                        # if now < target:
-                        #     delta = (target - now).total_seconds()
-                        #     time.sleep(delta)
+                        target = datetime.now().replace(hour=19, minute=0, second=9, microsecond=0)
+                        now = datetime.now()
+                        if now < target:
+                            delta = (target - now).total_seconds()
+                            time.sleep(delta)
                         aidEncrypted = redis_con.get("aidEncrypted")
                         if aidEncrypted:
                             for j in range(3):
