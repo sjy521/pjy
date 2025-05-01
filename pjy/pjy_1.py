@@ -85,7 +85,6 @@ menudist = {
     "珠宝": "nUid={}&productTypeId=1&productTypeTitle=%E7%8F%A0%E5%AE%9D%E3%80%81%E6%96%87%E5%88%9B&wxcode=123456&ticket={}",
     "玩具单": "nUid={}&productTypeId=2&productTypeTitle=%E7%8E%A9%E5%85%B7%EF%BC%88%E5%8D%95%E6%91%8A%EF%BC%89&wxcode=123456&ticket={}",
     "古玩": "nUid={}&productTypeId=3&productTypeTitle=%E5%8F%A4%E7%8E%A9%E3%80%81%E6%9D%82%E9%A1%B9&wxcode=123456&ticket={}",
-    "玩具双": "nUid={}&productTypeId=70&productTypeTitle=%E7%8E%A9%E5%85%B7%EF%BC%88%E5%8F%8C%E6%91%8A%EF%BC%89&wxcode=123456&ticket={}",
     "文创": "nUid={}&productTypeId=73&productTypeTitle=%E6%96%87%E5%88%9B%E3%80%81%E9%A5%B0%E5%93%81&wxcode=123456&ticket={}"
     }
 
@@ -126,7 +125,7 @@ def send_request(mes):
         if ticket is False:
             logging.info("当前时间: [{}], 没有可用ticket: [{}]".format(str(datetime.now()), mes['name']))
             return "无可用ticket"
-        payload = menudist["珠宝"].format(mes['nuid'], ticket)
+        payload = menudist["玩具单"].format(mes['nuid'], ticket)
         req_time = datetime.now()
         response = session.post(url, data=payload, headers=headers)
         logging.info("甲：开始时间: [{}], 请求前时间:[{}], 请求时间:[{}], 结束时间[{}], [{}]: [{}]".format(start_time, str(now), req_time, str(datetime.now()), mes['name'], response.text))
