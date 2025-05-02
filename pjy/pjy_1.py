@@ -3,6 +3,7 @@ import hashlib
 import logging
 import sys
 import os
+import traceback
 from datetime import datetime
 import concurrent.futures
 import redis
@@ -85,7 +86,10 @@ menudist = {
     "珠宝": "nUid={}&productTypeId=1&productTypeTitle=%E7%8F%A0%E5%AE%9D%E3%80%81%E6%96%87%E5%88%9B&wxcode=123456&ticket={}",
     "玩具单": "nUid={}&productTypeId=2&productTypeTitle=%E7%8E%A9%E5%85%B7%EF%BC%88%E5%8D%95%E6%91%8A%EF%BC%89&wxcode=123456&ticket={}",
     "古玩": "nUid={}&productTypeId=3&productTypeTitle=%E5%8F%A4%E7%8E%A9%E3%80%81%E6%9D%82%E9%A1%B9&wxcode=123456&ticket={}",
-    "文创": "nUid={}&productTypeId=73&productTypeTitle=%E6%96%87%E5%88%9B%E3%80%81%E9%A5%B0%E5%93%81&wxcode=123456&ticket={}"
+    "文创": "nUid={}&productTypeId=73&productTypeTitle=%E6%96%87%E5%88%9B%E3%80%81%E9%A5%B0%E5%93%81&wxcode=123456&ticket={}",
+    "珠宝大边角": "nUid={}&productTypeId=82&productTypeTitle=%E7%8F%A0%E5%AE%9D%E6%96%87%E5%88%9B%EF%BC%88%E5%A4%A7%E8%BE%B9%E8%A7%92%EF%BC%89&wxcode=123456&ticket={}",
+    "珠宝小边角": "nUid={}&productTypeId=83&productTypeTitle=%E7%8F%A0%E5%AE%9D%E6%96%87%E5%88%9B%EF%BC%88%E5%B0%8F%E8%BE%B9%E8%A7%92%EF%BC%89&wxcode=123456&ticket={}",
+    "玩具单边角": "nUid={}&productTypeId=85&productTypeTitle=%E7%8E%A9%E5%85%B7%E5%8D%95%E6%91%8A%E8%BE%B9%E8%A7%92&wxcode=123456&ticket={}"
     }
 
 reslist = []
@@ -105,7 +109,6 @@ def get_headers(open_id):
         'token': token,
         'User-Agent': "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.52(0x18003426) NetType/WIFI Language/zh_CN",
         'Referer': "https://servicewechat.com/wxdf133ab9147107d2/33/page-frame.html",
-        # 'Accept-Encoding': 'gzip, deflate, br'
     }
     return headers
 
@@ -133,6 +136,7 @@ def send_request(mes):
         if res_json['status']:
             select_result(mes['name'], res_json['data']['bespeakId'], mes['open_id'])
     except Exception as f:
+        print(traceback.format_exc())
         logging.info("当前时间: [{}], 请求失败: [{}]".format(str(datetime.now()), mes['name']))
         return 0
     return 1
