@@ -130,7 +130,7 @@ def send_request(mes):
             return "无可用ticket"
         payload = menudist["玩具单"].format(mes['nuid'], ticket)
         req_time = datetime.now()
-        response = session.post(url, data=payload, headers=headers)
+        response = requests.post(url, data=payload, headers=headers)
         logging.info("甲：开始时间: [{}], 请求前时间:[{}], 请求时间:[{}], 结束时间[{}], [{}]: [{}]".format(start_time, str(now), req_time, str(datetime.now()), mes['name'], response.text))
         res_json = json.loads(response.text)
         if res_json['status']:
@@ -208,7 +208,7 @@ def is_five_pm():
 
 
 def use_thread_pool():
-    global redis_con, session
+    global redis_con
     redis_host = "r-2ze3pe04ijr8tkn1rt.redis.rds.aliyuncs.com"
     redis_port = 6379
 
@@ -218,15 +218,7 @@ def use_thread_pool():
         password="",
         decode_responses=True  # 自动将结果解码为字符串
     )
-    session = requests.Session()
-    adapter = requests.adapters.HTTPAdapter(
-        pool_connections=40,
-        pool_maxsize=40,
-        max_retries=0
-    )
-    session.mount('http://', adapter)
-    session.mount('https://', adapter)
-    session.get("https://pjy.lansezhihui.com")
+
     with concurrent.futures.ProcessPoolExecutor(max_workers=30) as executor:
         while True:
             if is_five_pm():
