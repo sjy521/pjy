@@ -4,6 +4,7 @@ import sys
 import os
 import redis
 import time
+import json
 import requests
 from datetime import datetime
 
@@ -49,7 +50,7 @@ def get_aidEncrypted(mes):
         header = get_headers(mes['open_id'])
         response = session.post(url, data=data, headers=header)
         logging.info("encrypted请求结果：{}".format(response.text))
-        aidEncrypted = response.json().get('aidEncrypted')
+        aidEncrypted = json.loads(response.text).get('aidEncrypted')
         if not aidEncrypted:
             logging.info("{} aidEncrypted 失败：[{}]".format(str(datetime.now()), response.text))
             time.sleep(0.01)
