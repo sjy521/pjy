@@ -38,12 +38,12 @@ def get_aidEncrypted(mes):
     )
     session = requests.Session()
     session.get("https://pjy.lansezhihui.com")
-    target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=0)
+    target = datetime.now().replace(hour=19, minute=0, second=9, microsecond=0)
     now = datetime.now()
     if now < target:
         delta = (target - now).total_seconds()
         time.sleep(delta)
-    for i in range(5):
+    for i in range(10):
         logging.info("{} aidEncrypted 开始".format(str(datetime.now())))
         url = "https://pjy.lansezhihui.com/API/Users_Bespeak/Create/"
         data = "isBespek=1"

@@ -128,7 +128,7 @@ def send_request(mes):
         if ticket is False:
             logging.info("当前时间: [{}], 没有可用ticket: [{}]".format(str(datetime.now()), mes['name']))
             return "无可用ticket"
-        payload = menudist["玩具单"].format(mes['nuid'], ticket)
+        payload = menudist["珠宝"].format(mes['nuid'], ticket)
         req_time = datetime.now()
         response = requests.post(url, data=payload, headers=headers)
         logging.info("甲：开始时间: [{}], 请求前时间:[{}], 请求时间:[{}], 结束时间[{}], [{}]: [{}]".format(start_time, str(now), req_time, str(datetime.now()), mes['name'], response.text))
@@ -204,7 +204,7 @@ def is_five_pm():
     # 判断当前时间是否为下午7点（19:00）
     if current_time.hour == 19 and current_time.minute == 0:
         return True
-    return True
+    return False
 
 
 def use_thread_pool():
