@@ -105,7 +105,7 @@ def get_headers(open_id):
         'token': token,
         'User-Agent': "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.52(0x18003426) NetType/WIFI Language/zh_CN",
         'Referer': "https://servicewechat.com/wxdf133ab9147107d2/33/page-frame.html",
-        'Accept-Encoding': 'gzip, deflate, br'
+        # 'Accept-Encoding': 'gzip, deflate, br'
     }
     return headers
 
