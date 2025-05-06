@@ -205,7 +205,7 @@ class FliggyModel:
         sr_name = order_info.get("sr_name")
         price = order_info.get("price")
         logging.info("{}: 当前订单号号是：{} {}".format(device_name, order_id, sr_name))
-        time.sleep(4)
+        # time.sleep(4)
         bgorder = get_bongo_order(order_id)
         if bgorder is False:
             cancel_order(device_id, order_id)
@@ -231,7 +231,7 @@ class FliggyModel:
             return False
         self.check_lijizhifu()
         self.adbModel.click_button(950, 2121)
-        time.sleep(random.randint(5, 6))
+        time.sleep(random.randint(2, 3))
         self.adbModel.click_button(950, 2151)
         xml_path = self.click(pay_password[0])
         if xml_path is False:
