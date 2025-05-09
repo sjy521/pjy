@@ -20,65 +20,63 @@ setup_logging(default_path=settings.LOGGING)
 
 
 openlist = [
-    # 李浩
-    # {
-    #     "open_id": "oIiOx5VPJ7OBGK9HcRkwnRVssfLc",
-    #     "nuid": "99447",
-    #     "name": "李浩"
-    # },
-    # 李小浩
+
+    # 榛榛
     {
-        "open_id": "oIiOx5UPUlc-a85OHdArycE-Khho",
-        "nuid": "99624",
-        "name": "李小浩"
-    },
-    # 胖总
-    {
-        "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
-        "nuid": "99701",
-        "name": "胖总"
+        "open_id": "oIiOx5Ut64lZTbwF2_oeaw4FCQfA",
+        "nuid": "98781",
+        "name": "榛榛",
+        "menu": "珠宝"
     },
     # 榛小号
     {
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
-        "name": "榛小号"
+        "name": "榛小号",
+        "menu": "珠宝"
+    },
+    # 什刹海
+    {
+        "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
+        "nuid": "110075",
+        "name": "什刹海",
+        "menu": "珠宝小边角"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
-        "name": "宋小号"
+        "name": "宋小号",
+        "menu": "珠宝小边角"
     },
     # 丰台
     {
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
-        "name": "丰台"
-    },
-    # 榛榛
-    {
-        "open_id": "oIiOx5Ut64lZTbwF2_oeaw4FCQfA",
-        "nuid": "98781",
-        "name": "榛榛"
+        "name": "丰台",
+        "menu": "珠宝"
     },
     # 潘家园
     {
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
-        "name": "潘家园"
+        "name": "潘家园",
+        "menu": "珠宝"
     },
-    # 华威北里
-    # {
-    #     "open_id": "oIiOx5ezlozlh-J0Y1ZTy6eXimK0",
-    #     "nuid": "110020",
-    #     "name": "华威北里"
-    # },
-    # 什刹海
+
+    # 李小浩
     {
-        "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
-        "nuid": "110075",
-        "name": "什刹海"
+        "open_id": "oIiOx5UPUlc-a85OHdArycE-Khho",
+        "nuid": "99624",
+        "name": "李小浩",
+        "menu": "珠宝"
+    },
+    # 胖总
+    {
+        "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
+        "nuid": "99701",
+        "name": "胖总",
+        "menu": "珠宝"
     }
 ]
 
@@ -97,7 +95,7 @@ resdict = {}
 
 
 def get_headers(open_id):
-    new_time = int(time.time())
+    new_time = int(time.time()) + 5
     token = hashlib.md5("QK1LNHW8QMMGJS2VUYQQTW0A7AQHYM4MA678CSR6XOU8X14B6G{}".format(new_time).encode()).hexdigest()
     headers = {
         'Host': "pjy.lansezhihui.com",
@@ -119,7 +117,7 @@ def send_request(mes):
 
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
         headers = get_headers(mes['open_id'])
-        target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=0)
+        target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=300000)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
@@ -128,7 +126,7 @@ def send_request(mes):
         if ticket is False:
             logging.info("当前时间: [{}], 没有可用ticket: [{}]".format(str(datetime.now()), mes['name']))
             return "无可用ticket"
-        payload = menudist["珠宝"].format(mes['nuid'], ticket)
+        payload = menudist[mes['menu']].format(mes['nuid'], ticket)
         req_time = datetime.now()
         response = requests.post(url, data=payload, headers=headers)
         logging.info("甲：开始时间: [{}], 请求前时间:[{}], 请求时间:[{}], 结束时间[{}], [{}]: [{}]".format(start_time, str(now), req_time, str(datetime.now()), mes['name'], response.text))
@@ -223,10 +221,7 @@ def use_thread_pool():
         while True:
             if is_five_pm():
                 send_dingding("9 秒后准备预约！！！")
-                # time.sleep(6)
-                for j in range(2):
-                    # 提交任务到线程池中
-                    future_to_result = {executor.submit(send_request, i): i for i in openlist}
+                future_to_result = {executor.submit(send_request, i): i for i in openlist}
                 break
             else:
                 time.sleep(0.01)

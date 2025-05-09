@@ -56,6 +56,12 @@ def get_ticket(HOSTSIGN, aidEncrypted):
         url = "https://turing.captcha.qcloud.com/cap_union_new_verify"
 
         payload = "sess={}&ans=%5B%7B%22elem_id%22%3A1%2C%22type%22%3A%22DynAnswerType_POS%22%2C%22data%22%3A%22{}%2C{}%22%7D%5D".format(sess, x, y)
+
+        target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=0)
+        now = datetime.now()
+        if now < target:
+            delta = (target - now).total_seconds()
+            time.sleep(delta)
         response = requests.request("POST", url, data=payload, headers=headers)
 
         logging.info(("获取滑块总耗时：{}, 当前时间：{}".format(time.time() - start_time, str(datetime.now()))))
