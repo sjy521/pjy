@@ -221,7 +221,8 @@ def use_thread_pool():
         while True:
             if is_five_pm():
                 send_dingding("9 秒后准备预约！！！")
-                future_to_result = {executor.submit(send_request, i): i for i in openlist}
+                for i in range(3):
+                    future_to_result = {executor.submit(send_request, i): i for i in openlist}
                 break
             else:
                 time.sleep(0.01)

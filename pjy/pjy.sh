@@ -15,10 +15,6 @@ nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/p
 nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
 nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
 nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
-nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
-nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
-nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
-nohup /home/fliggy-mobile-control/venv/bin/python3 /home/fliggy-mobile-control/pjy/captcha.py > /home/fliggy-mobile-control/pjy/captcha9.log 2>&1 &
 
 
 
