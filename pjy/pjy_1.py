@@ -40,14 +40,14 @@ openlist = [
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
         "name": "宋小号",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
     # 丰台
     {
@@ -95,7 +95,7 @@ resdict = {}
 
 
 def get_headers(open_id):
-    new_time = int(time.time()) + 5
+    new_time = int(time.time()) + 7
     token = hashlib.md5("QK1LNHW8QMMGJS2VUYQQTW0A7AQHYM4MA678CSR6XOU8X14B6G{}".format(new_time).encode()).hexdigest()
     headers = {
         'Host': "pjy.lansezhihui.com",
@@ -144,7 +144,7 @@ def get_ticket():
     for i in range(200):
         ticket = redis_con.spop("ticket")
         if ticket:
-            logging.info("ticket: {}".format(ticket))
+            # logging.info("ticket: {}".format(ticket))
             return ticket
         else:
             time.sleep(0.1)
@@ -217,7 +217,7 @@ def use_thread_pool():
         decode_responses=True  # 自动将结果解码为字符串
     )
 
-    with concurrent.futures.ProcessPoolExecutor(max_workers=30) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=30) as executor:
         while True:
             if is_five_pm():
                 send_dingding("9 秒后准备预约！！！")
