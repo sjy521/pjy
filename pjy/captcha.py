@@ -75,30 +75,33 @@ def use_thread_pool():
         HOSTSIGN = redis_con.get("HOSTSIGN")
         if HOSTSIGN:
             while True:
-                # if is_five_pm():
-                for p in range(100):
-                    target = datetime.now().replace(hour=19, minute=0, second=9, microsecond=0)
-                    now = datetime.now()
-                    if now < target:
-                        delta = (target - now).total_seconds()
-                        time.sleep(delta)
-                    aidEncrypted = redis_con.get("aidEncrypted")
-                    if aidEncrypted:
-                        for j in range(3):
-                            # logging.info(("获取滑块, 当前时间：{}, aidEncrypted:[{}], HOSTSIGN:[{}]".format(str(datetime.now()), aidEncrypted, HOSTSIGN)))
-                            ticket = get_ticket(HOSTSIGN, aidEncrypted)
-                            logging.info("ticket: {}".format(ticket))
-                            if ticket:
-                                redis_con.sadd("ticket", ticket)
-                                redis_con.expire("ticket", 300)
-                        return True
+                if is_five_pm():
+                    for p in range(100):
+                        target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=0)
+                        now = datetime.now()
+                        if now < target:
+                            delta = (target - now).total_seconds()
+                            time.sleep(delta)
+                        aidEncrypted = redis_con.get("aidEncrypted")
+                        if aidEncrypted:
+                            for j in range(3):
+                                try:
+                                    # logging.info(("获取滑块, 当前时间：{}, aidEncrypted:[{}], HOSTSIGN:[{}]".format(str(datetime.now()), aidEncrypted, HOSTSIGN)))
+                                    ticket = get_ticket(HOSTSIGN, aidEncrypted)
+                                    logging.info("ticket: {}".format(ticket))
+                                    if ticket:
+                                        redis_con.sadd("ticket", ticket)
+                                        redis_con.expire("ticket", 300)
+                                except Exception as f:
+                                    continue
+                            return True
+                        else:
+                            time.sleep(0.05)
                     else:
-                        time.sleep(0.05)
+                        break
                 else:
-                    break
-                # else:
-                #     time.sleep(0.1)
-                #     continue
+                    time.sleep(0.1)
+                    continue
         else:
             time.sleep(1)
 

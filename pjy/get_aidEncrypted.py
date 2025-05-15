@@ -38,12 +38,12 @@ def get_aidEncrypted(mes):
     )
     session = requests.Session()
     session.get("https://pjy.lansezhihui.com")
-    target = datetime.now().replace(hour=19, minute=0, second=9, microsecond=0)
+    target = datetime.now().replace(hour=19, minute=0, second=10, microsecond=0)
     now = datetime.now()
     if now < target:
         delta = (target - now).total_seconds()
         time.sleep(delta)
-    for i in range(10):
+    for i in range(5):
         logging.info("{} aidEncrypted 开始".format(str(datetime.now())))
         url = "https://pjy.lansezhihui.com/API/Users_Bespeak/Create/"
         data = "isBespek=1"
@@ -57,14 +57,13 @@ def get_aidEncrypted(mes):
             continue
         redis_con.set("aidEncrypted", aidEncrypted, ex=300)
         logging.info("{} aidEncrypted 保存：{}".format(str(datetime.now()), aidEncrypted))
-        return True
 
 
 if __name__ == '__main__':
     while True:
-        # if is_five_pm():
-        logging.info("{} aidEncrypted 准备".format(str(datetime.now())))
-        if get_aidEncrypted(openlist[0]):
-            break
-        # else:
-        #     time.sleep(0.05)
+        if is_five_pm():
+            logging.info("{} aidEncrypted 准备".format(str(datetime.now())))
+            if get_aidEncrypted(openlist[0]):
+                break
+        else:
+            time.sleep(0.05)

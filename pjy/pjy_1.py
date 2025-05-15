@@ -94,8 +94,8 @@ reslist = []
 resdict = {}
 
 
-def get_headers(open_id):
-    new_time = int(time.time()) + 7
+def get_headers(open_id, etime=0):
+    new_time = int(time.time()) + etime
     token = hashlib.md5("QK1LNHW8QMMGJS2VUYQQTW0A7AQHYM4MA678CSR6XOU8X14B6G{}".format(new_time).encode()).hexdigest()
     headers = {
         'Host': "pjy.lansezhihui.com",
@@ -116,7 +116,7 @@ def send_request(mes):
         start_time = str(datetime.now())
 
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
-        headers = get_headers(mes['open_id'])
+        headers = get_headers(mes['open_id'], 7)
         target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=0)
         now = datetime.now()
         if now < target:
