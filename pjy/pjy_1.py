@@ -26,42 +26,42 @@ openlist = [
         "open_id": "oIiOx5Ut64lZTbwF2_oeaw4FCQfA",
         "nuid": "98781",
         "name": "榛榛",
-        "menu": "珠宝大边角"
+        "menu": "珠宝"
     },
     # 榛小号
     {
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "珠宝大边角"
+        "menu": "珠宝"
     },
     # 什刹海
     {
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
         "name": "宋小号",
-        "menu": "珠宝大边角"
+        "menu": "珠宝"
     },
     # 丰台
     {
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
         "name": "丰台",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
     # 潘家园
     {
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
         "name": "潘家园",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
 
     # 李小浩
