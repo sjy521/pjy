@@ -57,6 +57,7 @@ def get_aidEncrypted(mes):
             continue
         redis_con.set("aidEncrypted", aidEncrypted, ex=300)
         logging.info("{} aidEncrypted 保存：{}".format(str(datetime.now()), aidEncrypted))
+    return True
 
 
 if __name__ == '__main__':
