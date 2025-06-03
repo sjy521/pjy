@@ -26,42 +26,42 @@ openlist = [
         "open_id": "oIiOx5Ut64lZTbwF2_oeaw4FCQfA",
         "nuid": "98781",
         "name": "榛榛",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
     # 榛小号
     {
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
     # 什刹海
     {
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
         "name": "宋小号",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
     # 丰台
     {
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
         "name": "丰台",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
     # 潘家园
     {
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
         "name": "潘家园",
-        "menu": "玩具单边角"
+        "menu": "珠宝"
     },
 
     # 李小浩
@@ -69,14 +69,14 @@ openlist = [
         "open_id": "oIiOx5UPUlc-a85OHdArycE-Khho",
         "nuid": "99624",
         "name": "李小浩",
-        "menu": "文创"
+        "menu": "珠宝"
     },
     # 胖总
     {
         "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
         "nuid": "99701",
         "name": "胖总",
-        "menu": "文创"
+        "menu": "珠宝"
     }
 ]
 
@@ -117,7 +117,7 @@ def send_request(mes):
 
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
         headers = get_headers(mes['open_id'], 7)
-        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=0)
+        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=300000)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
