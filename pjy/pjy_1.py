@@ -118,7 +118,8 @@ def send_request(mes):
 
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
         headers = get_headers(mes['open_id'], 7)
-        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=300000)
+        # 300000
+        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=0)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
