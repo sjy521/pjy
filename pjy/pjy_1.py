@@ -26,42 +26,42 @@ openlist = [
         "open_id": "oIiOx5Ut64lZTbwF2_oeaw4FCQfA",
         "nuid": "98781",
         "name": "榛榛",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 榛小号
     {
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 什刹海
     {
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
         "name": "宋小号",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
     # 丰台
     {
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
         "name": "丰台",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 潘家园
     {
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
         "name": "潘家园",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
 
     # 李小浩
@@ -69,14 +69,14 @@ openlist = [
         "open_id": "oIiOx5UPUlc-a85OHdArycE-Khho",
         "nuid": "99624",
         "name": "李小浩",
-        "menu": "珠宝"
+        "menu": "文创边角"
     },
     # 胖总
     {
         "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
         "nuid": "99701",
         "name": "胖总",
-        "menu": "珠宝"
+        "menu": "文创边角"
     }
 ]
 
@@ -87,7 +87,8 @@ menudist = {
     "文创": "nUid={}&productTypeId=73&productTypeTitle=%E6%96%87%E5%88%9B%E3%80%81%E9%A5%B0%E5%93%81&wxcode=123456&ticket={}",
     "珠宝大边角": "nUid={}&productTypeId=82&productTypeTitle=%E7%8F%A0%E5%AE%9D%E6%96%87%E5%88%9B%EF%BC%88%E5%A4%A7%E8%BE%B9%E8%A7%92%EF%BC%89&wxcode=123456&ticket={}",
     "珠宝小边角": "nUid={}&productTypeId=83&productTypeTitle=%E7%8F%A0%E5%AE%9D%E6%96%87%E5%88%9B%EF%BC%88%E5%B0%8F%E8%BE%B9%E8%A7%92%EF%BC%89&wxcode=123456&ticket={}",
-    "玩具单边角": "nUid={}&productTypeId=85&productTypeTitle=%E7%8E%A9%E5%85%B7%E5%8D%95%E6%91%8A%E8%BE%B9%E8%A7%92&wxcode=123456&ticket={}"
+    "玩具单边角": "nUid={}&productTypeId=85&productTypeTitle=%E7%8E%A9%E5%85%B7%E5%8D%95%E6%91%8A%E8%BE%B9%E8%A7%92&wxcode=123456&ticket={}",
+    "文创边角": "nUid={}&productTypeId=84&productTypeTitle=%E6%96%87%E5%88%9B%E9%A5%B0%E5%93%81%E8%BE%B9%E8%A7%92&wxcode=123456&ticket={}"
     }
 
 reslist = []
