@@ -4,7 +4,7 @@ import logging
 import sys
 import os
 import traceback
-from datetime import datetime
+from datetime import datetime, date
 import concurrent.futures
 import redis
 import json
@@ -118,8 +118,12 @@ def send_request(mes):
 
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
         headers = get_headers(mes['open_id'], 7)
+        weekday = date.today().weekday()
+        second = 10
+        if weekday == 1:
+            second = 11
         # 300000
-        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=0)
+        target = datetime.now().replace(hour=19, minute=0, second=second, microsecond=0)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
@@ -178,7 +182,7 @@ def select_request(mes):
             payload = "nBId={}".format(nBid)
             response = requests.request("POST", url, data=payload, headers=headers)
             select_res_json = json.loads(response.text)
-            reslist.append("{}: {}预约上了 - {}".format(select_res_json['bespeakInfo']['strATitle'], mes['name'], select_res_json['bespeakInfo']['strSTitle']))
+            reslist.append("{} 价格{}: {} - {}".format(select_res_json['bespeakInfo']['strATitle'], select_res_json['bespeakInfo']['stallPrice'], mes['name'], select_res_json['bespeakInfo']['strSTitle']))
 
             if resdict.get(select_res_json['bespeakInfo']['strATitle']) is not None:
                 resdict[select_res_json['bespeakInfo']['strATitle']] += ", " + select_res_json['bespeakInfo']['strSTitle']
