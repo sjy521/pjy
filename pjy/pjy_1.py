@@ -120,10 +120,12 @@ def send_request(mes):
         headers = get_headers(mes['open_id'], 7)
         weekday = date.today().weekday()
         second = 10
+        microsecond = 500000
         if weekday == 1:
             second = 11
+            microsecond = 0
         # 300000
-        target = datetime.now().replace(hour=19, minute=0, second=second, microsecond=0)
+        target = datetime.now().replace(hour=19, minute=0, second=second, microsecond=microsecond)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
