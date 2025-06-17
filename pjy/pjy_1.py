@@ -184,7 +184,7 @@ def select_request(mes):
             payload = "nBId={}".format(nBid)
             response = requests.request("POST", url, data=payload, headers=headers)
             select_res_json = json.loads(response.text)
-            reslist.append("{} 价格{}: {} - {}".format(select_res_json['bespeakInfo']['strATitle'], select_res_json['bespeakInfo']['stallPrice'], mes['name'], select_res_json['bespeakInfo']['strSTitle']))
+            reslist.append("{}: {} - {}".format(select_res_json['bespeakInfo']['strATitle'], mes['name'], select_res_json['bespeakInfo']['strSTitle']))
 
             if resdict.get(select_res_json['bespeakInfo']['strATitle']) is not None:
                 resdict[select_res_json['bespeakInfo']['strATitle']] += ", " + select_res_json['bespeakInfo']['strSTitle']

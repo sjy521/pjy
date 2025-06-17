@@ -8,6 +8,8 @@ import json
 import requests
 from datetime import datetime
 
+from util.ding_util import send_dingding
+
 sys.path.append(os.path.abspath(os.path.join(__file__, "..", "..")))
 
 from dynaconf import settings
@@ -43,6 +45,7 @@ def get_aidEncrypted(mes):
     if now < target:
         delta = (target - now).total_seconds()
         time.sleep(delta)
+    pricedict = {}
     for i in range(5):
         logging.info("{} aidEncrypted 开始".format(str(datetime.now())))
         url = "https://pjy.lansezhihui.com/API/Users_Bespeak/Create/"
@@ -57,6 +60,12 @@ def get_aidEncrypted(mes):
             continue
         redis_con.set("aidEncrypted", aidEncrypted, ex=300)
         logging.info("{} aidEncrypted 保存：{}".format(str(datetime.now()), aidEncrypted))
+        for j in response.json().get("productTypeList"):
+            pricedict[j['productTypeTitle']] = j['stallPrice']
+    send_text = ''
+    for k, v in pricedict.items():
+        send_text += "{}  价格:{}\n".format(k, v)
+    send_dingding("{}".format(send_text))
     return True
 
 
