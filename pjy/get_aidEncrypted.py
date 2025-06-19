@@ -8,11 +8,10 @@ import json
 import requests
 from datetime import datetime
 
-from util.ding_util import send_dingding
-
 sys.path.append(os.path.abspath(os.path.join(__file__, "..", "..")))
 
 from dynaconf import settings
+from util.ding_util import send_dingding
 from log_model.set_log import setup_logging
 from pjy.pjy_1 import get_headers, is_five_pm
 
