@@ -120,7 +120,7 @@ def send_request(mes):
         headers = get_headers(mes['open_id'], 7)
         weekday = date.today().weekday()
         second = 10
-        microsecond = 500000
+        microsecond = 900000
         if weekday == 1:
             second = 11
             microsecond = 0
