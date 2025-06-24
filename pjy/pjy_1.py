@@ -40,7 +40,7 @@ openlist = [
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝大边角"
+        "menu": "珠宝小边角"
     },
     # 宋小号
     {
@@ -122,8 +122,8 @@ def send_request(mes):
         second = 10
         microsecond = 900000
         if weekday == 1:
-            second = 11
-            microsecond = 0
+            second = 10
+            microsecond = 950000
         # 300000
         target = datetime.now().replace(hour=19, minute=0, second=second, microsecond=microsecond)
         now = datetime.now()
