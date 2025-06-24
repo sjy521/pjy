@@ -84,7 +84,7 @@ def use_thread_pool():
                             time.sleep(delta)
                         aidEncrypted = redis_con.get("aidEncrypted")
                         if aidEncrypted:
-                            for j in range(3):
+                            for j in range(2):
                                 try:
                                     # logging.info(("获取滑块, 当前时间：{}, aidEncrypted:[{}], HOSTSIGN:[{}]".format(str(datetime.now()), aidEncrypted, HOSTSIGN)))
                                     ticket = get_ticket(HOSTSIGN, aidEncrypted)

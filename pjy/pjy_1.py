@@ -119,13 +119,8 @@ def send_request(mes):
         url = "https://pjy.lansezhihui.com/API/TenPayV4/"
         headers = get_headers(mes['open_id'], 7)
         weekday = date.today().weekday()
-        second = 10
-        microsecond = 900000
-        if weekday == 1:
-            second = 10
-            microsecond = 950000
         # 300000
-        target = datetime.now().replace(hour=19, minute=0, second=second, microsecond=microsecond)
+        target = datetime.now().replace(hour=19, minute=0, second=11, microsecond=0)
         now = datetime.now()
         if now < target:
             delta = (target - now).total_seconds()
@@ -155,7 +150,7 @@ def get_ticket():
             # logging.info("ticket: {}".format(ticket))
             return ticket
         else:
-            time.sleep(0.1)
+            time.sleep(0.01)
             continue
     return False
 
