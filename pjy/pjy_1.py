@@ -33,35 +33,35 @@ openlist = [
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "珠宝小边角"
+        "menu": "珠宝大边角"
     },
     # 什刹海
     {
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
     # 宋小号
     {
         "open_id": "oIiOx5SZDPe0L560aLqkHKyuhAbo",
         "nuid": "99449",
         "name": "宋小号",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
     # 丰台
     {
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
         "name": "丰台",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 潘家园
     {
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
         "name": "潘家园",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
 
     # 李小浩
@@ -69,14 +69,14 @@ openlist = [
         "open_id": "oIiOx5UPUlc-a85OHdArycE-Khho",
         "nuid": "99624",
         "name": "李小浩",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     },
     # 胖总
     {
         "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
         "nuid": "99701",
         "name": "胖总",
-        "menu": "珠宝"
+        "menu": "珠宝小边角"
     }
 ]
 
