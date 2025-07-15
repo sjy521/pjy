@@ -223,7 +223,7 @@ def use_thread_pool():
     redis_con = redis.StrictRedis(
         host=redis_host,
         port=redis_port,
-        password="",
+        password="-_fw8Gmp-ZTC5DW",
         decode_responses=True  # 自动将结果解码为字符串
     )
 
