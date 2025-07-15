@@ -28,7 +28,7 @@ openlist = [
 
 
 def get_aidEncrypted(mes):
-    redis_host = "r-2ze3pe04ijr8tkn1rt.redis.rds.aliyuncs.com"
+    redis_host = "10.17.96.6"
     redis_port = 6379
 
     redis_con = redis.StrictRedis(

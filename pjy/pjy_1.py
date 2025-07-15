@@ -217,7 +217,7 @@ def is_five_pm():
 
 def use_thread_pool():
     global redis_con
-    redis_host = "r-2ze3pe04ijr8tkn1rt.redis.rds.aliyuncs.com"
+    redis_host = "10.17.96.6"
     redis_port = 6379
 
     redis_con = redis.StrictRedis(
