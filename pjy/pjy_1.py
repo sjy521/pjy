@@ -40,7 +40,7 @@ openlist = [
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝小边角"
+        "menu": "珠宝大边角"
     },
     # 宋小号
     {
@@ -54,7 +54,7 @@ openlist = [
         "open_id": "oIiOx5Vp93EJQ4uge2ErDJAbfBTE",
         "nuid": "99587",
         "name": "丰台",
-        "menu": "珠宝大边角"
+        "menu": "珠宝小边角"
     },
     # 潘家园
     {
