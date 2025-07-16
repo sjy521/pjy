@@ -346,22 +346,26 @@ def cancel_order(device_id, biz_order_id):
     :param device_id:
     :return:
     """
-    # url = "http://192.168.52.112:8083/fliggy/cancelorder"
-    url = "http://build-order.bingotravel.com.cn/fliggy/cancelorder"
-    payload = {
-        "biz_order_id": biz_order_id,
-        "device_id": device_id,
-    }
-    response = requests.request("POST", url, json=payload)
-    res_json = json.loads(response.text)
-    if res_json['status'] is True:
-        status = res_json['data']['status']
-        if status is True:
-            return True
+    try:
+        # url = "http://192.168.52.112:8083/fliggy/cancelorder"
+        url = "http://127.0.0.1:8083/fliggy/cancelorder"
+        payload = {
+            "biz_order_id": biz_order_id,
+            "device_id": device_id,
+        }
+        response = requests.request("POST", url, json=payload)
+        res_json = json.loads(response.text)
+        if res_json['status'] is True:
+            status = res_json['data']['status']
+            if status is True:
+                return True
+            else:
+                send_pay_order_for_dingding("！！！{}有取消失败的订单：{}: ，请人工取消！！！".format(device_id, biz_order_id))
+                return False
         else:
-            send_pay_order_for_dingding("！！！{}有取消失败的订单：{}: ，请人工取消！！！".format(device_id, biz_order_id))
             return False
-    else:
+    except Exception as f:
+        send_pay_order_for_dingding("！！！{}有取消失败的订单：{}: ，请人工取消！！！".format(device_id, biz_order_id))
         return False
 
 
