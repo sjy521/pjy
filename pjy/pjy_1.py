@@ -33,14 +33,14 @@ openlist = [
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "珠宝大边角"
+        "menu": "珠宝"
     },
     # 什刹海
     {
         "open_id": "oIiOx5UQX8PG7YzOhKcNk5zO4KiM",
         "nuid": "110075",
         "name": "什刹海",
-        "menu": "珠宝大边角"
+        "menu": "珠宝"
     },
     # 宋小号
     {
@@ -61,7 +61,7 @@ openlist = [
         "open_id": "oIiOx5SUacmTWggqMM0YKbdqjTCA",
         "nuid": "99784",
         "name": "潘家园",
-        "menu": "珠宝小边角"
+        "menu": "珠宝"
     },
 
     # 李小浩
