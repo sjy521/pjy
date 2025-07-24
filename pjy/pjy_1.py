@@ -76,7 +76,7 @@ openlist = [
         "open_id": "oIiOx5axf0CpsI4WCDwL-jxM2EAM",
         "nuid": "99701",
         "name": "胖总",
-        "menu": "珠宝"
+        "menu": "文创边角"
     },
     # 邢玉
     {
