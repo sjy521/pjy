@@ -33,7 +33,7 @@ openlist = [
         "open_id": "oIiOx5Xq4XDz_xRBSfdsOdIY7dZ0",
         "nuid": "99548",
         "name": "榛小号",
-        "menu": "珠宝"
+        "menu": "珠宝大边角"
     },
     # 什刹海
     {
