@@ -62,13 +62,13 @@ def get_ticket(HOSTSIGN, aidEncrypted):
 
 def use_thread_pool():
     global successlist
-    redis_host = "10.17.96.6"
+    redis_host = "10.16.0.53"
     redis_port = 6379
 
     redis_con = redis.StrictRedis(
         host=redis_host,
         port=redis_port,
-        password="-_fw8Gmp-ZTC5DW",
+        password="",
         decode_responses=True  # 自动将结果解码为字符串
     )
     for i in range(10):
